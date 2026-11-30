@@ -38,7 +38,80 @@ The CRE workflow owner / oracle governance is the `OspexCreTimelock`, deployed o
 
 ## v3: the betting set
 
-Not deployed. Deploy day runs `script/DeployBetting.s.sol` through its wrapper, `script/deploy-betting.sh`, in the order of the README's checklist, "Deploy day for the betting set". The set's addresses and its signpost entry are added here after deploy day.
+Deployed on Polygon mainnet (chain ID 137) on 2026-11-29, from commit `e017cf330a2680afab82b65752611070d5c0bb25`, tagged `v3-betting-set`, by `script/DeployBetting.s.sol` through its wrapper, `script/deploy-betting.sh`, in the order of the README's checklist, "Deploy day for the betting set". It is listed on the signpost, [`0x6A487d62aA9D803cF465F3d8fcF363d6cEb1602A`](https://polygonscan.com/address/0x6A487d62aA9D803cF465F3d8fcF363d6cEb1602A), as entry `2`: `getEntry(2)` holds the set's eight contracts, its commit, its core's creation block and its state, Building.
+
+| Contract | Address |
+|----------|---------|
+| OspexBetting, the core | [`0xC6AF9A48d56E2E58cD6331Cf0D665aBDdc99ffC1`](https://polygonscan.com/address/0xC6AF9A48d56E2E58cD6331Cf0D665aBDdc99ffC1) |
+| OspexMarkets | [`0xc1Ba7Fa900974f806051CBa9F9047a53a18b9A62`](https://polygonscan.com/address/0xc1Ba7Fa900974f806051CBa9F9047a53a18b9A62) |
+| OspexPositions | [`0x305bD997C2F9780Ed2cb46Ab7d46A7cEdC545aca`](https://polygonscan.com/address/0x305bD997C2F9780Ed2cb46Ab7d46A7cEdC545aca) |
+| OspexMatching | [`0x313A01816Be4c56537B054FD7343145030AC0Ce2`](https://polygonscan.com/address/0x313A01816Be4c56537B054FD7343145030AC0Ce2) |
+| OspexMoneylineScorer | [`0x04cd55E6B929DE48F2CE29CeeD1D86C3920bC0bC`](https://polygonscan.com/address/0x04cd55E6B929DE48F2CE29CeeD1D86C3920bC0bC) |
+| OspexSpreadScorer | [`0x25aF853CC156722D8df37832C8968C7170e6e48A`](https://polygonscan.com/address/0x25aF853CC156722D8df37832C8968C7170e6e48A) |
+| OspexTotalScorer | [`0x7F3941756F1333385782bbFfFdB360836E576cd6`](https://polygonscan.com/address/0x7F3941756F1333385782bbFfFdB360836E576cd6) |
+| OspexCourierRelay | [`0x65b448b2664b3a4bF0233254e9Ab30485Efcc7fc`](https://polygonscan.com/address/0x65b448b2664b3a4bF0233254e9Ab30485Efcc7fc) |
+
+| | |
+|---|---|
+| The games set it settles on | [`0x1b424d0dDB5C4aa4551845898093ae8D58052fD3`](https://polygonscan.com/address/0x1b424d0dDB5C4aa4551845898093ae8D58052fD3) |
+| The coin | Native USDC, [`0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359`](https://polygonscan.com/address/0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359) |
+| The Polygon timelock | [`0x8CED8e82cf1488B7365C0726aEeD795b6C07582C`](https://polygonscan.com/address/0x8CED8e82cf1488B7365C0726aEeD795b6C07582C) |
+| The deployer | [`0x16Dc5D67D080a5521ef2c79680dBfC2aBf724D30`](https://polygonscan.com/address/0x16Dc5D67D080a5521ef2c79680dBfC2aBf724D30) |
+| The core's creation block | `98190595` |
+| The bootstrap's block | `98192117` |
+
+### The deploy's transactions
+
+| Send | Nonce | Transaction |
+|------|-------|-------------|
+| OspexBetting, the core | `4522` | [`0xf31bdd87351d9b4b3aa7390993c563bd216b17cfeb800e9501fea082ab97210c`](https://polygonscan.com/tx/0xf31bdd87351d9b4b3aa7390993c563bd216b17cfeb800e9501fea082ab97210c) |
+| OspexMarkets | `4523` | [`0x3c64949966af91ca7cb69de6a2943dc15feeab1517a2b53914ed897a261e68fa`](https://polygonscan.com/tx/0x3c64949966af91ca7cb69de6a2943dc15feeab1517a2b53914ed897a261e68fa) |
+| OspexPositions | `4524` | [`0xfba74123debf9c4e5e55559982926cad7f75f4cad0a9e80ac526d84e93f91737`](https://polygonscan.com/tx/0xfba74123debf9c4e5e55559982926cad7f75f4cad0a9e80ac526d84e93f91737) |
+| OspexMatching | `4525` | [`0x4c9bd457e4faca5fe3c4e14b9c2b37699d37acd0490852ad74f5ab197f8c1b07`](https://polygonscan.com/tx/0x4c9bd457e4faca5fe3c4e14b9c2b37699d37acd0490852ad74f5ab197f8c1b07) |
+| OspexMoneylineScorer | `4526` | [`0xb28590087678c0fb917a28f9082d57ca6918e0cf493e1344ff0357c00af6d127`](https://polygonscan.com/tx/0xb28590087678c0fb917a28f9082d57ca6918e0cf493e1344ff0357c00af6d127) |
+| OspexSpreadScorer | `4527` | [`0x0a06bd9acf0496c2bd5fc9e31832be3c745df9e056cf55f18f5cdc4015d2a81e`](https://polygonscan.com/tx/0x0a06bd9acf0496c2bd5fc9e31832be3c745df9e056cf55f18f5cdc4015d2a81e) |
+| OspexTotalScorer | `4528` | [`0xa99c184fd53f38be91f0a705f31fd0772edec71686880fe8603f7e7b9e82c3f1`](https://polygonscan.com/tx/0xa99c184fd53f38be91f0a705f31fd0772edec71686880fe8603f7e7b9e82c3f1) |
+| OspexCourierRelay | `4529` | [`0xaba7ddc998310d461b795542ade67a24a5c45b44856325262ae96a58404fb12d`](https://polygonscan.com/tx/0xaba7ddc998310d461b795542ade67a24a5c45b44856325262ae96a58404fb12d) |
+| The bootstrap of the six | `4530` | [`0x51c2428cec3d90cfa44d5bbc444a0e9c1dee8d1896d6952a80c6c47873f9e7b6`](https://polygonscan.com/tx/0x51c2428cec3d90cfa44d5bbc444a0e9c1dee8d1896d6952a80c6c47873f9e7b6) |
+| The lock, `finalize` | `4531` | [`0x38e0b95de257cf032d13c852fa0fa2878f829a128017b08cf63df1bfc4e2a77a`](https://polygonscan.com/tx/0x38e0b95de257cf032d13c852fa0fa2878f829a128017b08cf63df1bfc4e2a77a) |
+| The entry, scheduled on the timelock |  | [`0xc8d98eefee378545b1484d4faa4618ce7fd95bab4e3aff0d24408cd2136f0774`](https://polygonscan.com/tx/0xc8d98eefee378545b1484d4faa4618ce7fd95bab4e3aff0d24408cd2136f0774) |
+| The entry, executed |  | [`0x0101b8424dfdc4065d23c6ba6eaeff14a5e9d33568e7988db85817b83553533f`](https://polygonscan.com/tx/0x0101b8424dfdc4065d23c6ba6eaeff14a5e9d33568e7988db85817b83553533f) |
+
+### Until launch
+
+- **Listed, not launched.** The entry's state is Building. It moves to Live only once the courier is live.
+- **Under the cap.** From the bootstrap's block anyone can register a courier of their own and fill signed orders on any verified game that has not ended. The cap bounds each taking order's signed stake, at one cent; the maker's stake in such a bet can be up to 100 times that, a dollar at tick 101, and a maker's quote can be taken by many such bets.
+- **The relay's sender is the Polygon timelock's own address** until the courier is live: a Cross through the relay is a call the timelock's key schedules, public for the delay, that anyone runs once it is ready.
+- **The timelock's delay is `60` seconds.**
+- **Still to come,** each scheduled by the timelock's key and run by anyone after the delay:
+  1. Before the hand-over, every operation still scheduled on the timelock that touches the relay or the matching module is listed, and each obsolete one is cancelled or carried on purpose.
+  2. The hand-over to the courier's key, one `setSender`, when the courier is live. No account's registration of the relay changes.
+  3. The entry's move to Live, `moveForward`, once the courier is live.
+  4. The cap's lift, in one batch with the raise of the timelock's delay to seven days, or scheduled only after the raise is executed. Never the lift first.
+
+### Reading it back
+
+Each line reads the chain and sends nothing; `<a Polygon node>` is any node of chain 137.
+
+```
+cast call 0x6A487d62aA9D803cF465F3d8fcF363d6cEb1602A "getEntry(uint256)((uint8,address,address[],bytes32[],bytes20,uint64,uint8,string))" 2 --rpc-url <a Polygon node>
+cast call 0x313A01816Be4c56537B054FD7343145030AC0Ce2 "s_takingStakeCapLifted()(bool)" --rpc-url <a Polygon node>
+cast call 0x65b448b2664b3a4bF0233254e9Ab30485Efcc7fc "s_sender()(address)" --rpc-url <a Polygon node>
+cast call 0x8CED8e82cf1488B7365C0726aEeD795b6C07582C "getMinDelay()(uint256)" --rpc-url <a Polygon node>
+```
+
+The entry reads, in order: the kind, Betting (1); the coin; the eight contracts, in the table's order; their code hashes; the commit; the core's creation block; the state, Building (0); and an empty reason. The cap is not lifted, the relay's sender is the timelock, and the delay is `60`.
+
+### Verification
+
+Each of the eight is verified from the tagged commit with the exact build settings, on Sourcify with no key and on Polygonscan with the explorer's key. Each line has this shape:
+
+```
+forge verify-contract <address> <path>:<name> --chain 137 --constructor-args <its constructor arguments> --verifier sourcify
+forge verify-contract <address> <path>:<name> --chain 137 --constructor-args <its constructor arguments> --etherscan-api-key "$POLYGONSCAN_API_KEY"
+```
+
+The constructor arguments are the games set and the coin for the core; the core for each module and market contract; and the matching module and the Polygon timelock for the relay.
 
 ## Network Configuration
 
@@ -136,7 +209,7 @@ forge script script/DeployAmoyCre.s.sol:DeployAmoyCre \
   --rpc-url https://rpc-amoy.polygon.technology \
   --broadcast \
   --verify \
-  --etherscan-api-key $POLYGONSCAN_API_KEY \
+  --etherscan-api-key "$POLYGONSCAN_API_KEY" \
   --interactive \
   --via-ir \
   --optimize \
@@ -179,7 +252,7 @@ forge script script/DeployPolygonCre.s.sol:DeployPolygonCre \
   --rpc-url $POLYGON_RPC_URL \
   --broadcast \
   --verify \
-  --etherscan-api-key $POLYGONSCAN_API_KEY \
+  --etherscan-api-key "$POLYGONSCAN_API_KEY" \
   --interactive \
   --via-ir \
   --optimize \

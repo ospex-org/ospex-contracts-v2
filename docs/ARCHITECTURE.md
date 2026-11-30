@@ -283,7 +283,7 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for addresses and deployment instructions.
 
 ## v3: the betting set's seams
 
-Everything above describes v2. This section describes `src/betting/`, the betting set of v3, as it stands: it is being built and is not deployed, and [spec-v3.md](./spec-v3.md) controls wherever the two differ. It answers what a reader of one contract asks about the others: who may call it, what it calls, and what each side relies on. Its headings follow the cross-module list of the review the spec cites under "From the July fresh-eyes review", less the entries the cut removed.
+Everything above describes v2. This section describes `src/betting/`, the betting set of v3, as it stands: it is deployed on Polygon mainnet, at the addresses in [DEPLOYMENT.md](./DEPLOYMENT.md#v3-the-betting-set), and [spec-v3.md](./spec-v3.md) controls wherever the two differ. It answers what a reader of one contract asks about the others: who may call it, what it calls, and what each side relies on. Its headings follow the cross-module list of the review the spec cites under "From the July fresh-eyes review", less the entries the cut removed.
 
 The set is seven contracts: the core, `OspexBetting`; three modules, `OspexMarkets`, `OspexPositions` and `OspexMatching`; and three market contracts, `OspexMoneylineScorer`, `OspexSpreadScorer` and `OspexTotalScorer`, which share `OspexScorer`. It reads one other set, the games set (`src/games/`), and holds one coin. Beside the seven is an eighth contract, `OspexCourierRelay`, the Ospex courier's address: no module of the core and outside the set `finalize` locks, and listed with the seven on the set's signpost entry.
 
